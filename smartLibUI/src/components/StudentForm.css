@@ -1,0 +1,95 @@
+body {
+  background: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+.form-container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-title {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.form-grid label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+  color: #444;
+}
+
+.form-grid input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: border 0.2s;
+}
+
+.form-grid input:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 3px rgba(37, 99, 235, 0.5);
+}
+
+.submit-btn {
+  grid-column: span 2;
+  justify-self: center;
+  width: 50%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover {
+  background: #1e40af;
+}
+
+.success-message {
+  text-align: center;
+  color: green;
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-grid select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  background: white;
+  transition: border 0.2s;
+}
+
+.form-grid select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 3px rgba(37, 99, 235, 0.5);
+}
