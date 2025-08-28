@@ -1,45 +1,45 @@
 # Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+smartLibUI/logs
+smartLibUI/*.log
+smartLibUI/npm-debug.log*
+smartLibUI/yarn-debug.log*
+smartLibUI/yarn-error.log*
+smartLibUI/pnpm-debug.log*
+smartLibUI/lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+smartLibUI/node_modules
+smartLibUI/dist
+smartLibUI/dist-ssr
+smartLibUI/*.local
 
 # Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+smartLibUI/.vscode/*
+smartLibUI/!.vscode/extensions.json
+smartLibUI/.idea
+smartLibUI/.DS_Store
+smartLibUI/*.suo
+smartLibUI/*.ntvs*
+smartLibUI/*.njsproj
+smartLibUI/*.sln
+smartLibUI/*.sw?
 
 
-HELP.md
-.gradle
-build/
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
+smartLib/HELP.md
+smartLib/.gradle
+smartLib/build/
+smartLib/!gradle/wrapper/gradle-wrapper.jar
+smartLib/!**/src/main/**/build/
+smartLib/!**/src/test/**/build/
 
 ### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
+smartLib/.apt_generated
+smartLib/.classpath
+smartLib/.factorypath
+smartLib/.project
+smartLib/.settings
+smartLib/.springBeans
+smartLib/.sts4-cache
+smartLib/bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
 
@@ -48,7 +48,7 @@ bin/
 *.iws
 *.iml
 *.ipr
-out/
+smartLib/out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
