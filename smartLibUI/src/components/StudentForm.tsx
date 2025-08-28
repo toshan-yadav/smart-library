@@ -99,6 +99,7 @@ const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
   } else {
     const err = await res.json();
     alert("Error: " + err.message);
+    setError(err.message || "Submission failed");
   }
 };
 

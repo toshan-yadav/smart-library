@@ -709,3 +709,42 @@ java.lang.RuntimeException: Student with this contact already exists
 2025-08-28T17:08:08.887+05:30  INFO 19392 --- [smartLib] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
 2025-08-28T17:09:53.345+05:30  WARN 19392 --- [smartLib] [http-nio-8080-exec-4] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
 2025-08-28T17:12:40.129+05:30  WARN 19392 --- [smartLib] [http-nio-8080-exec-2] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' is not supported]
+2025-08-28T17:15:09.064+05:30  INFO 3692 --- [smartLib] [restartedMain] c.example.smartLib.SmartLibApplication   : Starting SmartLibApplication using Java 24 with PID 3692 (D:\Documents\pROGRAMMING\smartLibrary\smartLib\build\classes\java\main started by dewan in D:\Documents\pROGRAMMING\smartLibrary\smartLib)
+2025-08-28T17:15:09.073+05:30  INFO 3692 --- [smartLib] [restartedMain] c.example.smartLib.SmartLibApplication   : No active profile set, falling back to 1 default profile: "default"
+2025-08-28T17:15:09.231+05:30  INFO 3692 --- [smartLib] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-28T17:15:09.233+05:30  INFO 3692 --- [smartLib] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-28T17:15:11.851+05:30  INFO 3692 --- [smartLib] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-08-28T17:15:12.121+05:30  INFO 3692 --- [smartLib] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 206 ms. Found 2 JPA repository interfaces.
+2025-08-28T17:15:13.823+05:30  INFO 3692 --- [smartLib] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-08-28T17:15:13.846+05:30  INFO 3692 --- [smartLib] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-08-28T17:15:13.847+05:30  INFO 3692 --- [smartLib] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-28T17:15:13.915+05:30  INFO 3692 --- [smartLib] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-08-28T17:15:13.916+05:30  INFO 3692 --- [smartLib] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4681 ms
+2025-08-28T17:15:14.242+05:30  INFO 3692 --- [smartLib] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-08-28T17:15:14.347+05:30  INFO 3692 --- [smartLib] [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.22.Final
+2025-08-28T17:15:14.413+05:30  INFO 3692 --- [smartLib] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-08-28T17:15:14.937+05:30  INFO 3692 --- [smartLib] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-08-28T17:15:15.001+05:30  INFO 3692 --- [smartLib] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-08-28T17:15:15.924+05:30  INFO 3692 --- [smartLib] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3a922fba
+2025-08-28T17:15:15.940+05:30  INFO 3692 --- [smartLib] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-08-28T17:15:16.041+05:30  WARN 3692 --- [smartLib] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-08-28T17:15:16.041+05:30  WARN 3692 --- [smartLib] [restartedMain] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2025-08-28T17:15:16.109+05:30  INFO 3692 --- [smartLib] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-08-28T17:15:18.103+05:30  INFO 3692 --- [smartLib] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-08-28T17:15:18.213+05:30  INFO 3692 --- [smartLib] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-08-28T17:15:19.296+05:30  WARN 3692 --- [smartLib] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-08-28T17:15:19.354+05:30  INFO 3692 --- [smartLib] [restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2025-08-28T17:15:20.275+05:30  INFO 3692 --- [smartLib] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-08-28T17:15:20.389+05:30  INFO 3692 --- [smartLib] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-08-28T17:15:20.416+05:30  INFO 3692 --- [smartLib] [restartedMain] c.example.smartLib.SmartLibApplication   : Started SmartLibApplication in 12.379 seconds (process running for 13.142)
+2025-08-28T17:15:42.594+05:30  INFO 3692 --- [smartLib] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-28T17:15:42.594+05:30  INFO 3692 --- [smartLib] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-08-28T17:15:42.596+05:30  INFO 3692 --- [smartLib] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2025-08-28T17:23:32.270+05:30  WARN 3692 --- [smartLib] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m14s916ms591µs500ns).
