@@ -1,133 +1,236 @@
 import React, { useState } from "react";
-import axios from "axios";
-import "./StudentForm.css";
+import formSchemaJson from "./studentFormSchema.json";
+import styles from "./StudentForm.module.css";
+import type { Field, FormSchema } from "./types";
 import API_BASE_URL from "../config";
 
+const formSchema: FormSchema = formSchemaJson as FormSchema;
+
 const StudentForm: React.FC = () => {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    dob: "",
-    fullAddress: "",
-    guardianName: "",
-    guardianContact: "",
-    occupation: "",
-    docType: "Aadhaar", 
-    shiftType: "1", 
-    admissionDate: "",
-    paidAmount: "",
-    docNumber: "",
-    docSubmitted: "YES"
-  });
+  const [step, setStep] = useState(0);
+  const [formData, setFormData] = useState<Record<string, any>>({});
+  const [photo, setPhoto] = useState<any>();
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const disableSubmit = formSchema.steps[step].fields
+    .filter((field) => field.required)
+    .some((field) => !formData[field.name]);
 
-  const [message, setMessage] = useState("");
+  const currentStep = formSchema.steps[step];
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, type, value } = e.target;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const response = await axios.post(
-        `${API_BASE_URL}/students/create`,
-        formData
-      );
-      setMessage(`Student Registered: ${response.data.fullName}`);
-      setFormData({
-        fullName: "",
-        email: "",
-        dob: "",
-        fullAddress: "",
-        guardianName: "",
-        guardianContact: "",
-        occupation: "",
-        docType: "Aadhaar",
-        shiftType: "1",
-        admissionDate: "",
-        paidAmount: "",
-        docNumber: "",
-        docSubmitted: "YES"
-      });
-    } catch (error) {
-      console.error(error);
-      setMessage("Error registering student!");
+    if (e.target instanceof HTMLInputElement && type === "checkbox") {
+      setFormData({ ...formData, [name]: e.target.checked });
+    } else {
+      setFormData({ ...formData, [name]: value });
     }
   };
 
+  const validateStep = () => {
+    for (const field of currentStep.fields) {
+      if (field.required) {
+      if (field.type === "file") {
+        if (!formData[field.name]) {
+          alert(`${field.label} is required`);
+          return false;
+        }
+      } else if (!formData[field.name]) {
+        alert(`${field.label} is required`);
+        return false;
+      }
+    }
+      if (field.type === "email" && formData[field.name]) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(formData[field.name])) {
+          alert("Invalid email format");
+          return false;
+        }
+      }
+    }
+    return true;
+  };
+
+  const nextStep = () => {
+    if (validateStep()) {
+      setStep((prev) => prev + 1);
+    }
+  };
+
+  const prevStep = () => {
+    setStep((prev) => prev - 1);
+  };
+
+const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64String = reader.result as string;
+      setFormData((prev) => ({
+        ...prev,
+        photo: base64String, // send to backend in JSON
+      }));
+      setPhoto(base64String); // preview
+    };
+    reader.readAsDataURL(file); // converts file → base64
+  }
+};
+
+ const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  const res = await fetch(`${API_BASE_URL}/students/create`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(formData),
+  });
+
+  if (res.ok) {
+    alert("Student created successfully!");
+    setSubmitted(true);
+    setFormData({});
+    setStep(0);
+  } else {
+    const err = await res.json();
+    alert("Error: " + err.message);
+  }
+};
+
   return (
-    <div className="form-container">
-      <h2 className="form-title">Register Student</h2>
-      <form onSubmit={handleSubmit} className="form-grid">
-        <div>
-          <label>Full Name</label>
-          <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} />
+    <div className={styles["form-container"]}>
+      {/* Stepper */}
+      <ul className={styles.stepper}>
+        {formSchema.steps.map((s, idx) => (
+          <li key={s.title} className={idx === step ? styles.active : ""}>
+            {s.title}
+          </li>
+        ))}
+      </ul>
+
+      {/* Success / Error Message */}
+      {submitted ? (
+        <div className={styles["success-message"]}>
+          ✅ Form submitted successfully!
         </div>
-        <div>
-          <label>Email</label>
-          <input type="email" name="email" value={formData.email} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Date of Birth</label>
-          <input type="date" name="dob" value={formData.dob} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Guardian Name</label>
-          <input type="text" name="guardianName" value={formData.guardianName} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Guardian Contact</label>
-          <input type="text" name="guardianContact" value={formData.guardianContact} onChange={handleChange} />
-        </div>
-        <div className="full-width">
-          <label>Full Address</label>
-          <input type="text" name="fullAddress" value={formData.fullAddress} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Occupation</label>
-          <input type="text" name="occupation" value={formData.occupation} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Document Type</label>
-          <select name="docType" value={formData.docType} onChange={handleChange}>
-            <option value="Aadhaar">Aadhaar</option>
-            <option value="PAN">PAN</option>
-            <option value="VOTER_ID">Voter Id</option>
-          </select>
-        </div>
-        <div>
-          <label>Shift Type</label>
-          <select name="shiftType" value={formData.shiftType} onChange={handleChange}>
-            <option value="1">Shift 1</option>
-            <option value="2">Shift 2</option>
-            <option value="3">Both</option>
-          </select>
-        </div>
-        <div>
-          <label>Admission Date</label>
-          <input type="date" name="admissionDate" value={formData.admissionDate} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Paid Amount</label>
-          <input type="text" name="paidAmount" value={formData.paidAmount} onChange={handleChange} />
-        </div>
-        <div className="full-width">
-          <label>Document Number</label>
-          <input type="text" name="docNumber" value={formData.docNumber} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Documents Submitted</label>
-          <select name="docSubmitted" value={formData.docSubmitted} onChange={handleChange}>
-            <option value="YES">Yes</option>
-            <option value="NO">No</option>
-          </select>
-        </div>
-        <button type="submit" className="submit-btn">Register</button>
-      </form>
-      {message && <p className="success-message">{message}</p>}
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <h2 className={styles["form-title"]}>{currentStep.title}</h2>
+
+          {error && <p className={styles["error-message"]}>❌ {error}</p>}
+
+          {/* Regular Fields */}
+          <div className={styles["form-grid"]}>
+            {currentStep.fields.map((field: Field) => {
+              if (field.type === "checkbox") {
+                return (
+                  <div key={field.name} className={styles["terms-checkbox"]}>
+                    <input
+                      id={field.name}
+                      type="checkbox"
+                      name={field.name}
+                      checked={formData[field.name] || false}
+                      onChange={handleChange}
+                      required={field.required}
+                    />
+                    <label htmlFor={field.name}>{field.label}</label>
+                  </div>
+                );
+              } else if (field.type === "select") {
+                return (
+                  <div key={field.name} className={styles["form-field"]}>
+                    <label htmlFor={field.name}>{field.label}</label>
+                    <select
+                      id={field.name}
+                      name={field.name}
+                      value={formData[field.name] || ""}
+                      onChange={handleChange}
+                      required={field.required}
+                    >
+                      <option value="">-- Select --</option>
+                      {field.options.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                );
+              } else if (field.type === "file") {
+                return (
+                        <div key={field.name} className={styles["form-field"]}>
+                          <label htmlFor={field.name}>{field.label}</label>
+                          <input
+                            id={field.name}
+                            type="file"
+                            name={field.name}
+                            onChange={handleFileChange}
+                            accept=".jpg, .jpeg, .png"
+                          />
+                        </div>
+                      );
+              } else {
+                return (
+                  <div key={field.name} className={styles["form-field"]}>
+                    <label htmlFor={field.name}>{field.label}</label>
+                    <input
+                      id={field.name}
+                      type={field.type}
+                      name={field.name}
+                      value={formData[field.name] || ""}
+                      maxLength={field.maxLength}
+                      minLength={field.minLength}
+                      pattern={field.pattern}
+                      required={field.required}
+                      onChange={handleChange}
+                    />
+                  </div>
+                );
+              }
+            })}
+          </div>
+          {photo && step === 0 && (
+            <div className={styles["photo-preview"]}>
+              <img src={photo} alt="Preview" />
+            </div>
+          )}
+
+          {/* Navigation Buttons */}
+          <div className={styles["nav-buttons"]}>
+            {step > 0 && (
+              <button
+                type="button"
+                className={styles.btn}
+                onClick={prevStep}
+              >
+                Previous
+              </button>
+            )}
+            {step < formSchema.steps.length - 1 ? (
+              <button
+                type="button"
+                className={styles.btn}
+                onClick={nextStep}
+              >
+                Next
+              </button>
+            ) : (
+              <button
+                type="submit"
+                className={styles.btn}
+                disabled={disableSubmit}
+              >
+                Submit
+              </button>
+            )}
+          </div>
+        </form>
+      )}
     </div>
   );
 };

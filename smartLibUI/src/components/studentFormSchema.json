@@ -1,0 +1,186 @@
+{
+  "steps": [
+    {
+      "title": "Personal Info",
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "Full Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "email",
+          "required": true
+        },
+         {
+          "name": "contact",
+          "label": "Contact",
+          "type": "texy",
+          "required": true,
+          "maxLength": 10,
+          "minLength": 10
+        },
+        {
+          "name": "dob",
+          "label": "Date of Birth",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name":"photo",
+          "label":"Photo",
+          "type":"file",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": "Guardian Info",
+      "fields": [
+        {
+          "name": "guardianName",
+          "label": "Guardian Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "guardianContact",
+          "label": "Guardian Contact",
+          "type": "text",
+          "required": true,
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        {
+          "name": "fullAddress",
+          "label": "Full Address",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": "Other Details",
+      "fields": [
+        {
+          "name": "occupation",
+          "label": "Occupation",
+          "type": "text"
+        },
+        {
+          "name": "shiftType",
+          "label": "Shift Type",
+          "type": "select",
+          "options": [
+            "1",
+            "2",
+            "Both"
+          ]
+        },
+        {
+          "name": "admissionDate",
+          "label": "Admission Date",
+          "type": "date"
+        },
+        {
+          "name": "paidAmount",
+          "label": "Paid Amount",
+          "type": "number"
+        },
+        {
+          "name": "docType",
+          "label": "Document Type",
+          "type": "select",
+          "options": [
+            "Aadhaar",
+            "PAN",
+            "Voter ID"
+          ]
+        },
+        {
+          "name": "docNumber",
+          "label": "Document Number",
+          "type": "text"
+        },
+        {
+          "name": "docSubmitted",
+          "label": "Documents Submitted Manually",
+          "type": "select",
+          "options": [
+            "YES",
+            "NO"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms & Conditions",
+      "fields": [
+        {
+          "name": "term 1",
+          "label": "I will maintain silence inside the library and keep my mobile phone on silent mode.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 2",
+          "label": "I will not disturb any other student in any manner & I will follow all rules and regulations of the library.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 3",
+          "label": "I will not tamper with or damage any property or item belonging to the library.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 4",
+          "label": "I will not engage in any unethical or inappropriate activities within the library premises.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 5",
+          "label": "If I am found violating any of the above rules, I may be asked to leave the library immediately, and A penalty/fine may be charged as per the library policy.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 6",
+          "label": "I take full responsibility for any unethical or suspicious activity on my part. The library and its staff will not be held responsible for such actions. Appropriate action may be taken depending on the nature of the incident.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 7",
+          "label": "The library management reserves the right to change the fees, shift timings, or other policies at any time.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 8",
+          "label": "The library will remain closed on Sundays and selected festivals/holidays. Future holidays will be decided by the library owner/management.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 9",
+          "label": "I take full responsibility for my belongings and vehicle. If any loss, theft, or tampering happens, I will be solely responsible for it.",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "term 10",
+          "label": "The payment once made will not be refunded under any circumstances.",
+          "type": "checkbox",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

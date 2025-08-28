@@ -1,0 +1,171 @@
+.form-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media screen and (max-width: 768px) {
+  .form-container {
+    max-width: unset;
+    margin: unset;
+  }
+  
+}
+
+.form-title {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.form-grid label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+  color: #444;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 3px rgba(37, 99, 235, 0.5);
+}
+
+.error-message {
+  font-size: 13px;
+  color: red;
+  margin-top: 5px;
+  text-align: center;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  grid-column: span 2;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #1e40af;
+}
+
+.btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.success-message {
+  text-align: center;
+  color: green;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Stepper */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  list-style: none;
+  padding: 0;
+}
+
+.stepper li {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  font-weight: 600;
+  color: #aaa;
+}
+
+.stepper li.active {
+  color: #2563eb;
+}
+
+.stepper li::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -50%;
+  width: 100%;
+  height: 3px;
+  background: #ccc;
+  z-index: -1;
+}
+
+.stepper li:first-child::before {
+  display: none;
+}
+
+.stepper li.active::before {
+  background: #2563eb;
+}
+
+/* Terms and conditions page */
+.terms-container {
+  grid-column: span 2;
+  padding: 15px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  height: 150px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.terms-checkbox {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.terms-checkbox input {
+  margin-right: 8px;
+  width: unset !important;
+}
+
+.photo-preview {
+  margin: 15px 0px;
+  img{
+    width: 150px;
+  }
+}

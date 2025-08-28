@@ -9,21 +9,33 @@ import lombok.Setter;
 @Setter
 public class Student {
 
+    // Use contact as Primary Key
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String contact; // 10 digit unique contact number
 
+    // Personal Info
     private String fullName;
     private String email;
     private String dob;
+
+    @Lob
+    @Column(columnDefinition = "LONGTEXT")
+    private String photo;
+
+    // Guardian Info
+    private String guardianName;
+    private String guardianContact;
     private String fullAddress;
-    private String guardianName;     
-    private String guardianContact;  
-    private String occupation;       
+
+    // Other Details
+    private String occupation;
+    private String shiftType;
+    private String admissionDate;
+    private String paidAmount;
     private String docType;
-    private String shiftType;        
-    private String admissionDate;    
-    private String paidAmount;       
-    private String docSubmitted;     
     private String docNumber;
+    private String docSubmitted;
+
+    // Status: PENDING / APPROVED / REJECTED
+    private String status;
 }

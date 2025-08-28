@@ -1,0 +1,150 @@
+/* Container */
+.list-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: auto;
+}
+
+/* Title */
+.list-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* Subheadings */
+.list-container h3 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #444;
+  border-left: 4px solid #007bff;
+  padding-left: 8px;
+}
+
+/* Search input */
+.search-input {
+  width: 100%;
+  max-width: 400px;
+  display: block;
+  margin: 0 auto 20px;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+  outline: none;
+}
+
+/* Table */
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.student-table th,
+.student-table td {
+  border: 1px solid #e0e0e0;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.student-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.student-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.student-table tr:hover {
+  background-color: #f1f7ff;
+}
+
+/* Buttons */
+button {
+  padding: 6px 12px;
+  margin: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Primary actions */
+.edit-btn {
+  background-color: #ffc107;
+  color: #222;
+}
+
+.edit-btn:hover {
+  background-color: #e0a800;
+  color: #fff;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.delete-btn:hover {
+  background-color: #b52d3a;
+}
+
+/* Pending list actions */
+.approve-btn {
+  background-color: #28a745;
+  color: #fff;
+}
+
+.approve-btn:hover {
+  background-color: #218838;
+}
+
+.reject-btn {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.reject-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Messages */
+.loading,
+.no-data {
+  text-align: center;
+  padding: 20px;
+  font-size: 16px;
+  color: #666;
+}
+
+.student-photo {
+  width: 40px;
+  height: 40px;
+  object-fit: cover; /* keeps aspect ratio */
+  border-radius: 50%; /* makes it circular */
+  border: 1px solid #ccc;
+}
